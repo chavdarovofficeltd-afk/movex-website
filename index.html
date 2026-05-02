@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOVEX — Your driving assistant</title>
+<meta name="description" content="MOVEX is a driving assistant that monitors your vehicle through OBD-II and helps keep you safer on the road." />
+<style>
+  :root {
+    --ink: #0f1419;
+    --ink-soft: #2c3338;
+    --paper: #fafaf7;
+    --paper-soft: #f1efe8;
+    --rule: #cfc9bc;
+    --accent: #c8482b;
+    --link: #1a4d8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* topbar */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 32px;
+    border-bottom: 4px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar a {
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 15px;
+  }
+  .topbar nav a {
+    margin-left: 22px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+  }
+  .topbar nav a:hover { color: var(--accent); }
+
+  /* hero */
+  .hero {
+    padding: 90px 32px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero .eyebrow {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: 68px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin-bottom: 26px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 19px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  .hero .cta {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+  .hero .cta:hover { background: var(--accent); }
+
+  /* hero visual */
+  .hero-visual {
+    aspect-ratio: 4 / 5;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(200,72,43,0.35), transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(26,77,143,0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-visual .gauges {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .gauge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .gauge .label {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.55);
+    margin-bottom: 6px;
+  }
+  .gauge .value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .gauge .unit {
+    font-size: 13px;
+    color: rgba(250,250,247,0.55);
+    margin-left: 4px;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  }
+  .hero-visual .badge {
+    position: relative;
+    align-self: flex-start;
+    border: 1px solid rgba(250,250,247,0.3);
+    padding: 8px 14px;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .hero-visual .tagline {
+    position: relative;
+    font-style: italic;
+    font-size: 17px;
+    color: rgba(250,250,247,0.85);
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  /* features */
+  .features {
+    background: var(--paper-soft);
+    padding: 80px 32px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .features .eyebrow {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .features h2 {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 56px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  .feature {
+    background: var(--paper);
+    padding: 32px 28px;
+    border: 1px solid var(--rule);
+  }
+  .feature .num {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .feature h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .feature p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* coming soon */
+  .coming {
+    padding: 80px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .coming .eyebrow {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .coming h2 {
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .coming p {
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 880px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 60px 22px 70px;
+      gap: 40px;
+    }
+    .hero h1 { font-size: 44px; }
+    .hero-visual { aspect-ratio: 3 / 4; padding: 28px; }
+    .feature-grid { grid-template-columns: 1fr; gap: 20px; }
+    .features { padding: 60px 22px; }
+    .features h2 { font-size: 28px; }
+    .topbar { padding: 14px 20px; }
+    .topbar nav a { margin-left: 14px; font-size: 12px; }
+    .coming { padding: 60px 22px; }
+    .coming h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/">MOVEX</a>
+  <nav>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Driving Assistant · OBD-II</div>
+    <h1>Your car. <em>Understood.</em></h1>
+    <p>
+      MOVEX reads what your vehicle is telling you — engine health, real-time
+      diagnostics, and on-the-road safety alerts — and turns it into something
+      you can actually use behind the wheel.
+    </p>
+    <a class="cta" href="/privacy.html">Learn how we handle your data</a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="badge">Live · OBD-II</div>
+    <div class="gauges">
+      <div class="gauge">
+        <div class="label">RPM</div>
+        <div class="value">2 480<span class="unit">/min</span></div>
+      </div>
+      <div class="gauge">
+        <div class="label">Speed</div>
+        <div class="value">86<span class="unit">km/h</span></div>
+      </div>
+      <div class="gauge">
+        <div class="label">Coolant</div>
+        <div class="value">91<span class="unit">°C</span></div>
+      </div>
+      <div class="gauge">
+        <div class="label">Fuel</div>
+        <div class="value">62<span class="unit">%</span></div>
+      </div>
+    </div>
+    <div class="tagline">Real-time vehicle telemetry, in your pocket.</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <div class="eyebrow">What MOVEX does</div>
+    <h2>A co-pilot for the things drivers don't see.</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="num">01</div>
+        <h3>Vehicle Diagnostics</h3>
+        <p>
+          Plug in any standard OBD-II adapter and MOVEX reads engine data,
+          temperatures, fuel level, and trouble codes — translated into plain
+          language, not cryptic numbers.
+        </p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h3>Safety Alerts</h3>
+        <p>
+          The app keeps an eye on what matters while you keep yours on the road.
+          When something changes — overheating, a new fault code, a sudden drop
+          in voltage — you'll know.
+        </p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h3>Built for the Trip</h3>
+        <p>
+          Location-aware navigation support and trip context combine with your
+          vehicle's data so the picture you get is both about the car and the
+          road ahead.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coming">
+  <div class="eyebrow">Status</div>
+  <h2>In development.</h2>
+  <p>
+    MOVEX is being built right now in Bulgaria. The mobile app for iOS and
+    Android is on its way. If you'd like to know more, write to us at
+    <a href="mailto:support@movex-app.com">support@movex-app.com</a>.
+  </p>
+</section>
+
+<footer>
+  © 2026 NIMART ENGINEERING LTD · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+</footer>
+
+</body>
+</html>
