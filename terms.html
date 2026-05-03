@@ -5,168 +5,138 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Terms of Service — MOVEX</title>
 <meta name="description" content="MOVEX Terms of Service — the rules for using our driving assistant app." />
+<link rel="icon" type="image/png" href="/logo.png" />
+<link rel="alternate" hreflang="en" href="https://movex-app.com/terms.html" />
+<link rel="alternate" hreflang="bg" href="https://movex-app.com/bg/terms.html" />
 <style>
-  :root {
-    --ink: #0f1419;
-    --ink-soft: #2c3338;
-    --paper: #fafaf7;
-    --paper-soft: #f1efe8;
-    --rule: #cfc9bc;
-    --accent: #c8482b;
-    --link: #1a4d8f;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--paper); color: var(--ink); }
+  :root {
+    --bg: #000; --bg-soft: #0a0a0a;
+    --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.18);
+    --text: #fff; --text-soft: rgba(255,255,255,0.65); --text-mute: rgba(255,255,255,0.4);
+    --accent: #ff3a2d;
+  }
+  html, body { background: var(--bg); color: var(--text); overflow-x: hidden; }
   body {
-    font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  .topbar {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 18px 32px;
-    border-bottom: 4px solid var(--accent);
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.7; }
+
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 22px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
-  .topbar a {
-    color: var(--paper);
-    text-decoration: none;
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-size: 15px;
+  nav.top .logo { height: 22px; width: auto; display: block; }
+  nav.top .right { display: flex; align-items: center; gap: 36px; }
+  nav.top ul { display: flex; gap: 36px; list-style: none; }
+  nav.top ul a { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--text-soft); }
+  nav.top ul a:hover { color: var(--text); opacity: 1; }
+
+  .lang {
+    display: flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
   }
-  .topbar nav { float: right; }
-  .topbar nav a {
-    margin-left: 22px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    font-size: 13px;
-  }
-  .topbar nav a:hover { color: var(--accent); }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 60px 32px 100px;
-  }
+  .lang a { padding: 6px 14px; color: var(--text-soft); transition: background 0.2s, color 0.2s; }
+  .lang a.active { background: var(--text); color: var(--bg); }
+  .lang a:not(.active):hover { color: var(--text); opacity: 1; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 140px 32px 100px; }
   .eyebrow {
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 18px;
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px; font-weight: 500;
   }
   h1 {
-    font-size: 44px;
-    line-height: 1.1;
-    font-weight: 700;
-    margin-bottom: 10px;
-    letter-spacing: -0.02em;
+    font-size: clamp(40px, 5vw, 64px); font-weight: 200;
+    letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 16px;
   }
   .effective {
-    color: var(--ink-soft);
-    font-style: italic;
-    margin-bottom: 40px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--rule);
+    color: var(--text-mute); font-size: 14px;
+    margin-bottom: 56px; padding-bottom: 32px;
+    border-bottom: 1px solid var(--line); letter-spacing: 0.04em;
   }
   h2 {
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin-top: 48px;
-    margin-bottom: 18px;
-    font-weight: 700;
+    font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--text); margin-top: 56px; margin-bottom: 22px;
+    font-weight: 500; display: flex; align-items: center; gap: 14px;
   }
-  h2::before {
-    content: '';
-    display: inline-block;
-    width: 24px;
-    height: 2px;
-    background: var(--accent);
-    margin-right: 12px;
-    vertical-align: middle;
-  }
-  h3 {
-    font-size: 19px;
-    font-weight: 700;
-    margin-top: 28px;
-    margin-bottom: 10px;
-  }
-  p { margin-bottom: 16px; color: var(--ink-soft); }
-  p strong { color: var(--ink); }
-  ul {
-    margin: 12px 0 20px 24px;
-    color: var(--ink-soft);
-  }
-  li { margin-bottom: 8px; }
-  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-  a:hover { color: var(--accent); }
+  h2::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+  p { margin-bottom: 18px; color: var(--text-soft); font-size: 16px; }
+  p strong { color: var(--text); font-weight: 500; }
+  ul { margin: 14px 0 24px 24px; color: var(--text-soft); }
+  li { margin-bottom: 10px; font-size: 16px; }
+
   .warning {
-    background: #fff8ec;
+    background: linear-gradient(135deg, rgba(255,58,45,0.1), rgba(255,58,45,0.04));
+    border: 1px solid rgba(255,58,45,0.3);
     border-left: 3px solid var(--accent);
-    padding: 20px 24px;
-    margin: 24px 0;
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
+    padding: 24px 28px; margin: 32px 0;
+    border-radius: 12px; font-size: 15px; line-height: 1.7;
   }
   .warning strong {
     display: block;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px; font-weight: 500;
   }
-  footer {
-    border-top: 1px solid var(--rule);
-    padding: 32px;
-    text-align: center;
-    color: var(--ink-soft);
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.06em;
+
+  footer { border-top: 1px solid var(--line); padding: 60px 40px 40px; text-align: center; }
+  footer .footer-logo { height: 28px; margin-bottom: 24px; opacity: 0.7; }
+  footer .footer-links {
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 24px;
   }
-  footer a { color: var(--ink-soft); }
-  @media (max-width: 600px) {
-    .topbar { padding: 14px 20px; }
-    .topbar nav { float: none; display: block; margin-top: 8px; }
-    .topbar nav a { margin-left: 0; margin-right: 16px; }
-    main { padding: 40px 22px 70px; }
-    h1 { font-size: 32px; }
-    body { font-size: 16px; }
+  footer .footer-links a { font-size: 13px; color: var(--text-soft); }
+  footer .footer-links a:hover { color: var(--text); opacity: 1; }
+  footer .copyright { font-size: 12px; color: var(--text-mute); letter-spacing: 0.04em; }
+
+  @media (max-width: 700px) {
+    nav.top { padding: 16px 22px; }
+    nav.top .right { gap: 16px; }
+    nav.top ul { gap: 16px; }
+    nav.top ul a { font-size: 12px; }
+    main { padding: 110px 22px 70px; }
+    h1 { font-size: 36px; }
+    body { font-size: 15px; }
+  }
+  @media (max-width: 480px) {
+    nav.top ul { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <a href="/">MOVEX</a>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-  </nav>
-</header>
+<nav class="top">
+  <a href="/"><img class="logo" src="/logo.png" alt="MOVEX" /></a>
+  <div class="right">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/terms.html" class="active" onclick="try{localStorage.setItem('movex_lang','en')}catch(e){}">EN</a>
+      <a href="/bg/terms.html" onclick="try{localStorage.setItem('movex_lang','bg')}catch(e){}">BG</a>
+    </div>
+  </div>
+</nav>
 
 <main>
   <div class="eyebrow">Legal</div>
   <h1>Terms of Service</h1>
-  <div class="effective">Effective date: May 2, 2026</div>
+  <div class="effective">Effective date · May 2, 2026</div>
 
   <p>
-    These Terms of Service (“Terms”) govern your access to and use of MOVEX (the
-    “App”), provided by NIMART ENGINEERING LTD (“we”, “us”). By creating an account
+    These Terms of Service ("Terms") govern your access to and use of MOVEX (the
+    "App"), provided by NIMART ENGINEERING LTD ("we", "us"). By creating an account
     or otherwise using the App, you agree to be bound by these Terms.
   </p>
 
-  <h2>1. The Service</h2>
+  <h2>1 · The Service</h2>
   <p>
     MOVEX is a mobile application that assists drivers by reading vehicle data
     through OBD-II adapters, providing safety-related notifications, navigation
@@ -178,20 +148,20 @@
     <strong>Driving Safety</strong>
     You are solely responsible for safe driving and for complying with all
     applicable traffic laws. Do not interact with the App in a way that distracts
-    you while operating a vehicle. The App’s alerts, suggestions, and diagnostic
+    you while operating a vehicle. The App's alerts, suggestions, and diagnostic
     information are advisory only and must not be relied on as a substitute for
-    proper attention to the road, the vehicle’s instruments, or qualified mechanical
+    proper attention to the road, the vehicle's instruments, or qualified mechanical
     inspection.
   </div>
 
-  <h2>2. Eligibility</h2>
+  <h2>2 · Eligibility</h2>
   <p>
     You must be at least 16 years old (or the minimum age of digital consent in your
     country, if higher) to use the App. By using the App, you represent that you
     meet this requirement.
   </p>
 
-  <h2>3. Account</h2>
+  <h2>3 · Account</h2>
   <ul>
     <li>You must provide accurate registration information (name, email, phone) and keep it up to date.</li>
     <li>You are responsible for maintaining the confidentiality of your password and for all activity under your account.</li>
@@ -199,34 +169,34 @@
     <li>We may suspend or terminate accounts that violate these Terms, abuse the service, or engage in fraudulent or illegal activity.</li>
   </ul>
 
-  <h2>4. Acceptable Use</h2>
+  <h2>4 · Acceptable Use</h2>
   <p>You agree not to:</p>
   <ul>
     <li>Use the App in violation of any law or regulation.</li>
-    <li>Attempt to access another user’s account or data.</li>
+    <li>Attempt to access another user's account or data.</li>
     <li>Reverse-engineer, decompile, or attempt to extract source code from the App, except as permitted by applicable law.</li>
     <li>Probe, scan, or test the vulnerability of the service, or interfere with its operation.</li>
     <li>Use the App with hardware or software designed to circumvent its security or rate limits.</li>
     <li>Resell, sublicense, or commercially redistribute the App or its outputs without our written consent.</li>
   </ul>
 
-  <h2>5. OBD-II and Vehicle Data</h2>
+  <h2>5 · OBD-II and Vehicle Data</h2>
   <p>
     When you connect an OBD-II adapter, the App reads diagnostic information from
     your vehicle. You are responsible for ensuring that your use of the adapter is
-    compatible with your vehicle and complies with the vehicle manufacturer’s
+    compatible with your vehicle and complies with the vehicle manufacturer's
     guidelines. We are not liable for any damage, malfunction, or warranty issues
     caused by third-party adapters or by misuse of OBD-II hardware.
   </p>
 
-  <h2>6. Location Services</h2>
+  <h2>6 · Location Services</h2>
   <p>
-    Some features rely on your device’s location. You may grant or revoke location
+    Some features rely on your device's location. You may grant or revoke location
     permission at any time through your device settings. Disabling location may
     limit the functionality of the App.
   </p>
 
-  <h2>7. Intellectual Property</h2>
+  <h2>7 · Intellectual Property</h2>
   <p>
     The App, including its software, design, branding, and content provided by us,
     is owned by NIMART ENGINEERING LTD and protected by intellectual property laws.
@@ -234,9 +204,9 @@
     use the App for your personal, non-commercial use, subject to these Terms.
   </p>
 
-  <h2>8. Disclaimers</h2>
+  <h2>8 · Disclaimers</h2>
   <p>
-    The App is provided “as is” and “as available”, without warranties of any kind,
+    The App is provided "as is" and "as available", without warranties of any kind,
     whether express or implied, including warranties of merchantability, fitness
     for a particular purpose, and non-infringement. We do not warrant that the App
     will be uninterrupted, error-free, accurate, or secure, or that any defects
@@ -248,7 +218,7 @@
     features are advisory and depend on third-party data sources.
   </p>
 
-  <h2>9. Limitation of Liability</h2>
+  <h2>9 · Limitation of Liability</h2>
   <p>
     To the fullest extent permitted by law, NIMART ENGINEERING LTD will not be
     liable for any indirect, incidental, special, consequential, or punitive
@@ -264,14 +234,14 @@
     misconduct, or harm caused intentionally.
   </p>
 
-  <h2>10. Indemnity</h2>
+  <h2>10 · Indemnity</h2>
   <p>
     You agree to indemnify and hold harmless NIMART ENGINEERING LTD from any
     claims, damages, or expenses arising out of your breach of these Terms, your
     misuse of the App, or your violation of any law or third-party right.
   </p>
 
-  <h2>11. Termination</h2>
+  <h2>11 · Termination</h2>
   <p>
     You may stop using the App and delete your account at any time. We may suspend
     or terminate your access to the App if you breach these Terms or if we are
@@ -280,16 +250,16 @@
     liability, and dispute resolution) will continue to apply after termination.
   </p>
 
-  <h2>12. Changes to These Terms</h2>
+  <h2>12 · Changes to These Terms</h2>
   <p>
-    We may update these Terms from time to time. The “Effective date” at the top
+    We may update these Terms from time to time. The "Effective date" at the top
     of this page indicates when they were last revised. If changes are material,
     we will notify you in the App or by email before they take effect. Your
     continued use of the App after the changes take effect constitutes your
     acceptance of the updated Terms.
   </p>
 
-  <h2>13. Governing Law and Disputes</h2>
+  <h2>13 · Governing Law and Disputes</h2>
   <p>
     These Terms are governed by the laws of the Republic of Bulgaria, without
     regard to its conflict-of-laws rules. Any dispute arising out of or in
@@ -299,7 +269,7 @@
     courts.
   </p>
 
-  <h2>14. Contact</h2>
+  <h2>14 · Contact</h2>
   <p>
     Questions about these Terms? Contact us at
     <a href="mailto:support@movex-app.com">support@movex-app.com</a>.
@@ -307,7 +277,15 @@
 </main>
 
 <footer>
-  © 2026 NIMART ENGINEERING LTD · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+  <img class="footer-logo" src="/logo.png" alt="MOVEX" />
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:support@movex-app.com">Contact</a>
+    <a href="/bg/terms.html">BG</a>
+  </div>
+  <div class="copyright">© 2026 NIMART ENGINEERING LTD · Kyustendil, Bulgaria</div>
 </footer>
 
 </body>

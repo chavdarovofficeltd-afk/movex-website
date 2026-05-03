@@ -5,165 +5,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy Policy — MOVEX</title>
 <meta name="description" content="MOVEX Privacy Policy — how we collect, use, and protect your data." />
+<link rel="icon" type="image/png" href="/logo.png" />
+<link rel="alternate" hreflang="en" href="https://movex-app.com/privacy.html" />
+<link rel="alternate" hreflang="bg" href="https://movex-app.com/bg/privacy.html" />
 <style>
-  :root {
-    --ink: #0f1419;
-    --ink-soft: #2c3338;
-    --paper: #fafaf7;
-    --paper-soft: #f1efe8;
-    --rule: #cfc9bc;
-    --accent: #c8482b;
-    --link: #1a4d8f;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--paper); color: var(--ink); }
+  :root {
+    --bg: #000; --bg-soft: #0a0a0a;
+    --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.18);
+    --text: #fff; --text-soft: rgba(255,255,255,0.65); --text-mute: rgba(255,255,255,0.4);
+    --accent: #ff3a2d;
+  }
+  html, body { background: var(--bg); color: var(--text); overflow-x: hidden; }
   body {
-    font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
-    font-size: 17px;
-    line-height: 1.65;
-    padding: 0;
-    -webkit-font-smoothing: antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  .topbar {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 18px 32px;
-    border-bottom: 4px solid var(--accent);
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.7; }
+
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 22px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
-  .topbar a {
-    color: var(--paper);
-    text-decoration: none;
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-size: 15px;
+  nav.top .logo { height: 22px; width: auto; display: block; }
+  nav.top .right { display: flex; align-items: center; gap: 36px; }
+  nav.top ul { display: flex; gap: 36px; list-style: none; }
+  nav.top ul a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--text-soft);
   }
-  .topbar nav { float: right; }
-  .topbar nav a {
-    margin-left: 22px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    font-size: 13px;
+  nav.top ul a:hover { color: var(--text); opacity: 1; }
+
+  .lang {
+    display: flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    overflow: hidden;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
   }
-  .topbar nav a:hover { color: var(--accent); }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 60px 32px 100px;
+  .lang a {
+    padding: 6px 14px;
+    color: var(--text-soft);
+    transition: background 0.2s, color 0.2s;
   }
+  .lang a.active { background: var(--text); color: var(--bg); }
+  .lang a:not(.active):hover { color: var(--text); opacity: 1; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 140px 32px 100px; }
   .eyebrow {
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 18px;
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px; font-weight: 500;
   }
   h1 {
-    font-size: 44px;
-    line-height: 1.1;
-    font-weight: 700;
-    margin-bottom: 10px;
-    letter-spacing: -0.02em;
+    font-size: clamp(40px, 5vw, 64px); font-weight: 200;
+    letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 16px;
   }
   .effective {
-    color: var(--ink-soft);
-    font-style: italic;
-    margin-bottom: 40px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--rule);
+    color: var(--text-mute); font-size: 14px;
+    margin-bottom: 56px; padding-bottom: 32px;
+    border-bottom: 1px solid var(--line); letter-spacing: 0.04em;
   }
   h2 {
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin-top: 48px;
-    margin-bottom: 18px;
-    font-weight: 700;
+    font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--text); margin-top: 56px; margin-bottom: 22px;
+    font-weight: 500; display: flex; align-items: center; gap: 14px;
   }
   h2::before {
-    content: '';
-    display: inline-block;
-    width: 24px;
-    height: 2px;
-    background: var(--accent);
-    margin-right: 12px;
-    vertical-align: middle;
+    content: ''; display: inline-block;
+    width: 28px; height: 1px; background: var(--accent);
   }
   h3 {
-    font-size: 19px;
-    font-weight: 700;
-    margin-top: 28px;
-    margin-bottom: 10px;
-    color: var(--ink);
+    font-size: 19px; font-weight: 400;
+    margin-top: 32px; margin-bottom: 12px;
+    color: var(--text); letter-spacing: -0.005em;
   }
-  p { margin-bottom: 16px; color: var(--ink-soft); }
-  p strong { color: var(--ink); }
-  ul {
-    margin: 12px 0 20px 24px;
-    color: var(--ink-soft);
-  }
-  li { margin-bottom: 8px; }
-  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-  a:hover { color: var(--accent); }
+  p { margin-bottom: 18px; color: var(--text-soft); font-size: 16px; }
+  p strong { color: var(--text); font-weight: 500; }
+  ul { margin: 14px 0 24px 24px; color: var(--text-soft); }
+  li { margin-bottom: 10px; font-size: 16px; }
+  li strong { color: var(--text); font-weight: 500; }
+
   .contact-card {
-    background: var(--paper-soft);
-    border-left: 3px solid var(--accent);
-    padding: 24px 28px;
-    margin: 32px 0;
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 15px;
+    background: linear-gradient(135deg, rgba(255,58,45,0.06), rgba(255,255,255,0.02));
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 40px 0;
+    font-size: 15px; line-height: 1.8;
   }
   .contact-card strong {
     display: block;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px; font-weight: 500;
   }
+  .contact-card .name {
+    color: var(--text); font-size: 17px; font-weight: 400;
+    margin-bottom: 6px; letter-spacing: 0.02em;
+  }
+  .contact-card a { color: var(--text); }
+  .contact-card a:hover { color: var(--accent); opacity: 1; }
+
   footer {
-    border-top: 1px solid var(--rule);
-    padding: 32px;
+    border-top: 1px solid var(--line);
+    padding: 60px 40px 40px;
     text-align: center;
-    color: var(--ink-soft);
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.06em;
   }
-  footer a { color: var(--ink-soft); }
-  @media (max-width: 600px) {
-    .topbar { padding: 14px 20px; }
-    .topbar nav { float: none; display: block; margin-top: 8px; }
-    .topbar nav a { margin-left: 0; margin-right: 16px; }
-    main { padding: 40px 22px 70px; }
-    h1 { font-size: 32px; }
-    body { font-size: 16px; }
+  footer .footer-logo { height: 28px; margin-bottom: 24px; opacity: 0.7; }
+  footer .footer-links {
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  footer .footer-links a { font-size: 13px; color: var(--text-soft); }
+  footer .footer-links a:hover { color: var(--text); opacity: 1; }
+  footer .copyright { font-size: 12px; color: var(--text-mute); letter-spacing: 0.04em; }
+
+  @media (max-width: 700px) {
+    nav.top { padding: 16px 22px; }
+    nav.top .right { gap: 16px; }
+    nav.top ul { gap: 16px; }
+    nav.top ul a { font-size: 12px; }
+    main { padding: 110px 22px 70px; }
+    h1 { font-size: 36px; }
+    body { font-size: 15px; }
+    .contact-card { padding: 24px; }
+  }
+  @media (max-width: 480px) {
+    nav.top ul { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <a href="/">MOVEX</a>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-  </nav>
-</header>
+<nav class="top">
+  <a href="/"><img class="logo" src="/logo.png" alt="MOVEX" /></a>
+  <div class="right">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+    </ul>
+    <div class="lang">
+      <a href="/privacy.html" class="active" onclick="try{localStorage.setItem('movex_lang','en')}catch(e){}">EN</a>
+      <a href="/bg/privacy.html" onclick="try{localStorage.setItem('movex_lang','bg')}catch(e){}">BG</a>
+    </div>
+  </div>
+</nav>
 
 <main>
   <div class="eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
-  <div class="effective">Effective date: May 2, 2026</div>
+  <div class="effective">Effective date · May 2, 2026</div>
 
   <p>
-    NIMART ENGINEERING LTD (“we”, “us”, “our”) operates the MOVEX mobile application
-    (the “App”), a driving assistant that helps drivers monitor their vehicle through
+    NIMART ENGINEERING LTD ("we", "us", "our") operates the MOVEX mobile application
+    (the "App"), a driving assistant that helps drivers monitor their vehicle through
     OBD-II diagnostic data and provides safety-related features. This Privacy Policy
     explains what information we collect, how we use it, and the choices you have.
   </p>
@@ -173,7 +173,7 @@
     understood this Privacy Policy.
   </p>
 
-  <h2>1. Who We Are</h2>
+  <h2>1 · Who We Are</h2>
   <p>
     The data controller is <strong>NIMART ENGINEERING LTD</strong>, a company registered
     in Bulgaria, with registered address at Industrialna 1, Kyustendil, Bulgaria.
@@ -181,7 +181,7 @@
     <a href="mailto:support@movex-app.com">support@movex-app.com</a>.
   </p>
 
-  <h2>2. Information We Collect</h2>
+  <h2>2 · Information We Collect</h2>
 
   <h3>2.1 Information you provide directly</h3>
   <ul>
@@ -193,8 +193,8 @@
 
   <h3>2.2 Information collected automatically while you use the App</h3>
   <ul>
-    <li><strong>Vehicle (OBD-II) data</strong>: when you connect a compatible OBD-II adapter, the App reads diagnostic information from your vehicle, which may include engine RPM, vehicle speed, coolant temperature, fuel level, diagnostic trouble codes, and similar telemetry exposed by the OBD-II protocol. This data is processed to provide the App’s features and is associated with your account.</li>
-    <li><strong>Location data (GPS)</strong>: with your permission, the App accesses your device’s precise location to provide navigation, safety alerts, and route-related features. You can revoke location permission at any time from your device settings.</li>
+    <li><strong>Vehicle (OBD-II) data</strong>: when you connect a compatible OBD-II adapter, the App reads diagnostic information from your vehicle, which may include engine RPM, vehicle speed, coolant temperature, fuel level, diagnostic trouble codes, and similar telemetry exposed by the OBD-II protocol. This data is processed to provide the App's features and is associated with your account.</li>
+    <li><strong>Location data (GPS)</strong>: with your permission, the App accesses your device's precise location to provide navigation, safety alerts, and route-related features. You can revoke location permission at any time from your device settings.</li>
     <li><strong>Push notification token</strong>: a device identifier issued by Apple Push Notification service or Firebase Cloud Messaging, used solely to deliver notifications you have enabled.</li>
     <li><strong>Technical data</strong>: minimal request metadata (such as a request identifier and timestamps) is logged on our servers for security and abuse prevention.</li>
   </ul>
@@ -204,7 +204,7 @@
     networks, or behavioural tracking. We do not sell your personal data.
   </p>
 
-  <h2>3. How We Use Your Information</h2>
+  <h2>3 · How We Use Your Information</h2>
   <ul>
     <li>To create and maintain your account, including email verification and authentication.</li>
     <li>To provide the core functionality of the App: reading and presenting OBD-II data, navigation, and safety-related features.</li>
@@ -213,7 +213,7 @@
     <li>To comply with legal obligations.</li>
   </ul>
 
-  <h2>4. Legal Basis (GDPR)</h2>
+  <h2>4 · Legal Basis (GDPR)</h2>
   <p>
     For users in the European Economic Area, the United Kingdom, and Switzerland,
     we process personal data on the following legal bases:
@@ -225,24 +225,22 @@
     <li><strong>Legal obligation</strong>: when we are required by law to retain or disclose certain information.</li>
   </ul>
 
-  <h2>5. Sharing of Information</h2>
-  <p>
-    We do not sell your personal data. We share information only with:
-  </p>
+  <h2>5 · Sharing of Information</h2>
+  <p>We do not sell your personal data. We share information only with:</p>
   <ul>
     <li><strong>Service providers</strong> who help us operate the App (such as cloud hosting, email delivery, and push notification providers), under contractual obligations to protect your data.</li>
     <li><strong>Authentication providers</strong> (Google, Apple) when you choose to sign in with them, strictly for the purpose of authenticating your sign-in.</li>
     <li><strong>Legal authorities</strong> when required by law, court order, or to protect rights, property, or safety.</li>
   </ul>
 
-  <h2>6. International Transfers</h2>
+  <h2>6 · International Transfers</h2>
   <p>
     Your data may be processed on servers located outside the European Economic Area.
     When this is the case, we ensure that appropriate safeguards are in place, such as
     Standard Contractual Clauses approved by the European Commission.
   </p>
 
-  <h2>7. Data Retention</h2>
+  <h2>7 · Data Retention</h2>
   <p>
     We retain account information for as long as your account is active. You may
     delete your account at any time, after which we will remove your personal data
@@ -250,10 +248,8 @@
     accounting and tax obligations) or to resolve disputes and enforce agreements.
   </p>
 
-  <h2>8. Your Rights</h2>
-  <p>
-    Depending on where you live, you may have the right to:
-  </p>
+  <h2>8 · Your Rights</h2>
+  <p>Depending on where you live, you may have the right to:</p>
   <ul>
     <li>Access the personal data we hold about you.</li>
     <li>Request correction of inaccurate data.</li>
@@ -269,7 +265,7 @@
     within the time frames required by applicable law.
   </p>
 
-  <h2>9. Security</h2>
+  <h2>9 · Security</h2>
   <p>
     We use industry-standard measures to protect your data, including transport
     encryption (HTTPS/TLS), salted cryptographic password hashing, time-bounded
@@ -278,31 +274,39 @@
     protect your information.
   </p>
 
-  <h2>10. Children</h2>
+  <h2>10 · Children</h2>
   <p>
     The App is not directed to children under the age of 16. We do not knowingly
     collect personal data from children. If you believe a child has provided us
     with personal data, please contact us so we can delete it.
   </p>
 
-  <h2>11. Changes to This Policy</h2>
+  <h2>11 · Changes to This Policy</h2>
   <p>
-    We may update this Privacy Policy from time to time. The “Effective date” at the
+    We may update this Privacy Policy from time to time. The "Effective date" at the
     top of this page indicates when it was last revised. If the changes are material,
     we will notify you in the App or by email before they take effect.
   </p>
 
-  <h2>12. Contact</h2>
+  <h2>12 · Contact</h2>
   <div class="contact-card">
     <strong>Data Controller</strong>
-    NIMART ENGINEERING LTD<br />
+    <div class="name">NIMART ENGINEERING LTD</div>
     Industrialna 1, Kyustendil, Bulgaria<br />
     <a href="mailto:support@movex-app.com">support@movex-app.com</a>
   </div>
 </main>
 
 <footer>
-  © 2026 NIMART ENGINEERING LTD · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+  <img class="footer-logo" src="/logo.png" alt="MOVEX" />
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:support@movex-app.com">Contact</a>
+    <a href="/bg/privacy.html">BG</a>
+  </div>
+  <div class="copyright">© 2026 NIMART ENGINEERING LTD · Kyustendil, Bulgaria</div>
 </footer>
 
 </body>
